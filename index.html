@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Comic Sans MS", "Segoe UI", cursive;
+  overflow: hidden;
+}
+
+/* GENERAL CARD STYLE */
+.screen {
+  background: white;
+  width: 90%;
+  max-width: 360px;
+  padding: 30px 22px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  animation: fadeIn 1s ease forwards;
+}
+
+/* TAP TO OPEN */
+.cover {
+  cursor: pointer;
+}
+
+.cover h1 {
+  color: #ff4d6d;
+  margin-bottom: 10px;
+}
+
+.cover p {
+  color: #666;
+}
+
+/* MAIN CARD */
+.card {
+  display: none;
+}
+
+.heart {
+  font-size: 46px;
+  animation: beat 1s infinite;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+/* TYPEWRITER TEXT */
+.text {
+  font-size: 15px;
+  color: #444;
+  min-height: 80px;
+  white-space: pre-line;
+}
+
+/* PHOTOS */
+.photos {
+  display: none;
+  margin-top: 15px;
+  gap: 10px;
+  justify-content: center;
+}
+
+.photos img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* BUTTON */
+button {
+  margin-top: 20px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 14px;
+}
+
+/* FINAL SCREEN */
+.final {
+  display: none;
+}
+
+.final h1 {
+  color: #ff4d6d;
+}
+
+/* ANIMATIONS */
+@keyframes beat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* FLOATING HEARTS */
+.floating-heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 18px;
+  animation: float 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TAP TO OPEN -->
+<div class="screen cover" onclick="openCard()">
+  <h1>Tap to open 💌</h1>
+  <p>Made just for you</p>
+</div>
+
+<!-- MAIN CARD -->
+<div class="screen card" id="card">
+  <div class="heart" onclick="startTyping()">❤️</div>
+  <div class="text" id="typeText"></div>
+
+  <div class="photos" id="photos">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+  </div>
+
+  <button onclick="finalScreen()">One last thing ✨</button>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="screen final" id="final">
+  <h1>It’s always you.</h1>
+  <p>
+    No matter where life goes,  
+    I hope I get to walk it with you ❤️
+  </p>
+</div>
+
+<script>
+const message =
+`You make my days softer,
+my smiles easier,
+and my heart feel at home 🌸
+
+Loving you doesn’t feel loud or dramatic—
+it feels right. 💕`;
+
+let index = 0;
+let typingStarted = false;
+
+function openCard() {
+  document.querySelector(".cover").style.display = "none";
+  document.getElementById("card").style.display = "block";
+}
+
+function startTyping() {
+  if (typingStarted) return;
+  typingStarted = true;
+  typeWriter();
+}
+
+function typeWriter() {
+  if (index < message.length) {
+    document.getElementById("typeText").innerHTML += message.charAt(index);
+    index++;
+    setTimeout(typeWriter, 45);
+  } else {
+    document.getElementById("photos").style.display = "flex";
+  }
+}
+
+function finalScreen() {
+  document.getElementById("card").style.display = "none";
+  document.getElementById("final").style.display = "block";
+}
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "floating-heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}, 600);
+</script>
+
+</body>
+</html>
